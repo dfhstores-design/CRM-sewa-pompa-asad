@@ -837,27 +837,7 @@ function halamanLainnya(){
   item.map(function(m){return '<button class="pelanggan-item" onclick="keHalaman(\''+m.id+'\')"><b>'+m.ikon+' '+m.label+'</b></button>'}).join('')+
   '<button class="pelanggan-item" onclick="tampilGantiPassword(false)"><b>🔒 Ganti Password</b></button>'+
   '<button class="pelanggan-item" onclick="pasangAplikasi()"><b>📲 Pasang Aplikasi di HP</b><br><span class="kecil">Biar bisa dibuka dari layar utama seperti aplikasi biasa.</span></button>'+
-  '<button class="pelanggan-item" onclick="konfirmasiHapusCache()"><b>🧹 Hapus Cache Perangkat</b><br><span class="kecil">Data simpanan lokal ('+ukuranCache()+' KB) supaya aplikasi cepat. Hapus kalau HP dipakai bergantian; login berikutnya sekali lebih lambat.</span></button>'+
   '<div style="height:8px"></div><button class="btn btn-merah" style="width:100%" onclick="keluar()">Keluar</button>');
-}
-function ukuranCache(){
-  var total=0;
-  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-    if(k&&(k.indexOf('crm_cache_')===0||k.indexOf('crm_dash_')===0||k==='crm_awal'))
-      total+=(localStorage.getItem(k)||'').length}
-  return Math.max(1,Math.round(total/1024));
-}
-function konfirmasiHapusCache(){
-  modal('<h2>Hapus Cache Perangkat?</h2><p>Data simpanan lokal di HP/laptop ini dihapus. Data di server aman, tidak ada yang hilang. Login berikutnya aplikasi mengunduh ulang di belakang layar.</p>'+
-  '<button class="btn btn-merah" style="width:100%" onclick="hapusCachePerangkat()">Ya, Hapus Cache</button>'+
-  '<div style="height:10px"></div><button class="btn btn-garis" style="width:100%" onclick="tutupModal()">Batal</button>');
-}
-function hapusCachePerangkat(){
-  var kunci=[];
-  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-    if(k&&(k.indexOf('crm_cache_')===0||k.indexOf('crm_dash_')===0||k==='crm_awal'))kunci.push(k)}
-  kunci.forEach(function(k){localStorage.removeItem(k)});
-  S.antreanSiap=null;S.cacheTerakhir=0;tutupModal();toast('Cache perangkat dihapus ✓');halamanLainnya();
 }
 var promptPasang=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptPasang=e});
