@@ -41,6 +41,7 @@ function route_(action, req, user) {
     case 'logout': logAktivitas_(user,'Keluar','','','',req.perangkat); return {};
     case 'gantiPasswordSendiri': return gantiPasswordSendiri_(req,user);
     case 'dashboard': return dashboard_(user);
+    case 'paketCache': return paketCache_(user);
     case 'pelangganList': return pelangganList_(req,user);
     case 'pelangganDetail': return pelangganDetail_(req,user);
     case 'pelangganTambah': return pelangganTambah_(req,user);
@@ -534,7 +535,7 @@ function jadwalList_(req, user) {
   if (req.sampai) rows = rows.filter(function(r){ return fmtTgl_(r.Tgl_Rencana_Cor) <= req.sampai; });
   rows.sort(function(a,b){ return fmtTgl_(a.Tgl_Rencana_Cor) < fmtTgl_(b.Tgl_Rencana_Cor) ? -1 : 1; });
   var tipe = {};
-  bacaTab_('JADWAL_SEWA').rows.forEach(function(r){ if (str_(r.Tipe_Pompa)) tipe[str_(r.Tipe_Pompa)] = true; });
+  rows.forEach(function(r){ if (str_(r.Tipe_Pompa)) tipe[str_(r.Tipe_Pompa)] = true; });
   return {items:rows.map(function(r){ return jadwalPublik_(r,user); }), saranTipe:Object.keys(tipe).sort()};
 }
 function jadwalSimpan_(req, user) {
@@ -628,6 +629,18 @@ function dashboard_(user) {
     out.belumLunas = semuaJadwal.filter(function(r){ return str_(r.Status_Bayar) !== 'Lunas'; })
       .reduce(function(s,r){ return s + Math.max(0, angka_(r.Harga) - angka_(r.DP)); }, 0);
   }
+  return out;
+}
+function paketCache_(user) {
+  // diunduh frontend di belakang layar sesudah login, disimpan sebagai cache perangkat
+  var out = {};
+  function aman(kunci, fn) { try { out[kunci] = fn(); } catch (e) {} }
+  if (user.Peran !== 'super_admin')
+    aman('antrean', function(){ return pelangganList_({antrean:true, limit:50, offset:0}, user); });
+  aman('pelanggan', function(){ return pelangganList_({limit:50, offset:0}, user); });
+  aman('jadwal', function(){ return jadwalList_({}, user); });
+  aman('template', function(){ return templateList_(user); });
+  aman('laporanMinggu', function(){ return laporan_({rentang:'minggu'}, user); });
   return out;
 }
 function rentangLaporan_(req) {

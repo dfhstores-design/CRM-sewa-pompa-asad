@@ -134,6 +134,25 @@ function api(action,data){
     throw e;
   });
 }
+/* cache perangkat: data disimpan di HP/laptop per pengguna, tetap ada sesudah
+   sesi berakhir/keluar; halaman tampil dari cache dulu, data segar menyusul */
+function kunciCache(k){return 'crm_cache_'+(S.profil?S.profil.nama:'-')+'_'+k}
+function cacheSimpan(k,data){try{localStorage.setItem(kunciCache(k),JSON.stringify({waktu:Date.now(),data:data}))}catch(e){}}
+function cacheAmbil(k){try{var c=JSON.parse(localStorage.getItem(kunciCache(k))||'null');return c?c.data:null}catch(e){return null}}
+function cacheUmur(k){try{var c=JSON.parse(localStorage.getItem(kunciCache(k))||'null');return c?Date.now()-c.waktu:Infinity}catch(e){return Infinity}}
+function cacheHapus(k){try{localStorage.removeItem(kunciCache(k))}catch(e){}}
+function unduhCacheLatar(){
+  if(!S.token||!S.profil)return;
+  if(S.cacheTerakhir&&Date.now()-S.cacheTerakhir<5*60*1000)return;
+  S.cacheTerakhir=Date.now();
+  api('paketCache').then(function(d){
+    if(d.antrean){cacheSimpan('antrean',d.antrean);S.antreanSiap={data:d.antrean,waktu:Date.now()}}
+    if(d.pelanggan)cacheSimpan('pelanggan',d.pelanggan);
+    if(d.jadwal)cacheSimpan('jadwal',d.jadwal);
+    if(d.template)cacheSimpan('template',d.template);
+    if(d.laporanMinggu)cacheSimpan('laporan_minggu',d.laporanMinggu);
+  }).catch(function(){S.cacheTerakhir=0});
+}
 function sibuk(btn,teks){if(!btn)return function(){};var lama=btn.innerHTML;btn.disabled=true;btn.innerHTML=esc(teks||'Sebentar…');
   return function(){btn.disabled=false;btn.innerHTML=lama}}
 function modal(html){document.getElementById('modal').innerHTML='<div class="modal-latar" onclick="if(event.target===this)tutupModal()"><div class="modal">'+html+'</div></div>'}
@@ -257,6 +276,7 @@ function tampilAplikasi(){
     '<button class="btn btn-garis btn-kecil" onclick="keluar()">Keluar</button></aside>'+
     '<main id="konten"><p>Memuat…</p></main></div><nav id="navbawah">'+bawah+'</nav>';
   muatHalaman();
+  unduhCacheLatar();
 }
 function keHalaman(id){S.halaman=id;localStorage.setItem('crm_halaman',id);tampilAplikasi()}
 function isi(html){document.getElementById('konten').innerHTML=html}
@@ -283,22 +303,15 @@ function kartuTarget(t){
              :'<p class="kecil">Target harian belum diatur Admin/Asad.</p>')+'</div>';
 }
 function halamanBeranda(){
-  if(S.dashboardAwal){var awal=S.dashboardAwal;S.dashboardAwal=null;renderBeranda(awal);siapkanAntrean();return}
-  var cache=null;try{cache=JSON.parse(localStorage.getItem('crm_dash_'+S.profil.nama)||'null')}catch(e){}
+  if(S.dashboardAwal){var awal=S.dashboardAwal;S.dashboardAwal=null;cacheSimpan('dashboard',awal);renderBeranda(awal);unduhCacheLatar();return}
+  var cache=cacheAmbil('dashboard');
   if(cache)renderBeranda(cache);
   else isi('<h1>Halo, '+esc(S.profil.nama)+' 👋</h1><p class="kecil">Memuat ringkasan hari ini…</p>');
   api('dashboard').then(function(d){
-    try{localStorage.setItem('crm_dash_'+S.profil.nama,JSON.stringify(d))}catch(e){}
+    cacheSimpan('dashboard',d);
     if(S.halaman==='beranda')renderBeranda(d);
-    siapkanAntrean();
+    unduhCacheLatar();
   }).catch(function(e){if(!cache)gagalMuat(e)});
-}
-function siapkanAntrean(){
-  if(!S.profil||S.profil.peran==='super_admin')return;
-  if(S.antreanSiap&&Date.now()-S.antreanSiap.waktu<120000)return;
-  api('pelangganList',{antrean:true,limit:50,offset:0}).then(function(d){
-    S.antreanSiap={data:d,waktu:Date.now()};
-  }).catch(function(){});
 }
 function renderBeranda(d){
     S.dashboard=d;
@@ -348,7 +361,9 @@ function mulaiAntrean(){
     S.antrean=d.items;S.antreanTotal=d.total;S.antreanIdx=0;S.halaman='antrean';S.antreanSiap=null;
     localStorage.setItem('crm_halaman','beranda');tampilAplikasi();
   }
-  if(S.antreanSiap&&Date.now()-S.antreanSiap.waktu<180000){jalan(S.antreanSiap.data);return}
+  if(S.antreanSiap&&Date.now()-S.antreanSiap.waktu<180000){cacheHapus('antrean');jalan(S.antreanSiap.data);return}
+  var dariCache=cacheAmbil('antrean');
+  if(dariCache&&cacheUmur('antrean')<10*60*1000){cacheHapus('antrean');jalan(dariCache);return}
   isi('<h1>Antrean Follow-up</h1><p>Menyiapkan pelanggan berikutnya…</p>');
   api('pelangganList',{antrean:true,limit:50,offset:0}).then(jalan).catch(gagalMuat);
 }
@@ -449,6 +464,7 @@ function simpanHasil(btn){
   }
   var selesai=sibuk(btn,'Menyimpan…');
   api('catatHasil',data).then(function(){
+    cacheHapus('antrean');cacheHapus('pelanggan');cacheHapus('dashboard');cacheHapus('laporan_minggu');
     toast('Hasil tersimpan ✓');S.antreanIdx++;halamanAntrean();
   }).catch(function(e){selesai();toast(e.message)});
 }
@@ -477,9 +493,18 @@ function terapkanFilterPelanggan(){
 }
 function muatDaftarPelanggan(tambah){
   var el=document.getElementById('daftarPelanggan');
-  if(!tambah)el.innerHTML='<p>Memuat…</p>';
+  var polos=!tambah&&!filterPelanggan.cari&&!filterPelanggan.status&&!filterPelanggan.pic&&!filterPelanggan.tahun&&filterPelanggan.offset===0;
+  var dariCache=polos?cacheAmbil('pelanggan'):null;
+  if(dariCache)renderDaftarPelanggan(dariCache,false);
+  else if(!tambah)el.innerHTML='<p>Memuat…</p>';
   api('pelangganList',{antrean:false,limit:50,offset:filterPelanggan.offset,cari:filterPelanggan.cari,
     status:filterPelanggan.status,pic:filterPelanggan.pic,tahun:filterPelanggan.tahun}).then(function(d){
+    if(polos)cacheSimpan('pelanggan',d);
+    renderDaftarPelanggan(d,tambah);
+  }).catch(function(e){if(!dariCache)el.innerHTML='<div class="kartu">'+esc(e.message)+'</div>'});
+}
+function renderDaftarPelanggan(d,tambah){
+  var el=document.getElementById('daftarPelanggan');if(!el)return;
     var html=d.items.map(function(p){
       return '<button class="pelanggan-item" onclick="bukaPelanggan(\''+esc(p.id)+'\')"><b>'+esc(p.nama)+'</b> '+
       '<span class="badge">'+esc(p.status)+'</span><br><span class="kecil">'+esc(p.perusahaan||p.lokasi||'')+
@@ -489,7 +514,6 @@ function muatDaftarPelanggan(tambah){
       ?'<button class="btn btn-garis" style="width:100%" onclick="filterPelanggan.offset+=50;muatDaftarPelanggan(true)">Tampilkan 50 berikutnya (total '+d.total.toLocaleString('id-ID')+')</button>':'';
     if(tambah){el.querySelector('.btn-garis')&&el.querySelector('.btn-garis').remove();el.innerHTML+=html+tombol}
     else el.innerHTML='<p class="kecil">'+d.total.toLocaleString('id-ID')+' pelanggan</p>'+html+tombol;
-  }).catch(function(e){el.innerHTML='<div class="kartu">'+esc(e.message)+'</div>'});
 }
 function bukaPelanggan(id,langsungHasil){
   modal('<p>Memuat detail…</p>');
@@ -527,7 +551,7 @@ function simpanTambahPelanggan(btn){
   var data={nama:document.getElementById('tpNama').value,wa:document.getElementById('tpWA').value,
     perusahaan:document.getElementById('tpPerusahaan').value,lokasi:document.getElementById('tpLokasi').value};
   var pic=document.getElementById('tpPic');if(pic)data.pic=pic.value;
-  api('pelangganTambah',data).then(function(){tutupModal();toast('Pelanggan tersimpan ✓');muatDaftarPelanggan(false)})
+  api('pelangganTambah',data).then(function(){cacheHapus('pelanggan');tutupModal();toast('Pelanggan tersimpan ✓');muatDaftarPelanggan(false)})
   .catch(function(e){selesai();toast(e.message)});
 }
 function formEditPelanggan(){
@@ -560,7 +584,14 @@ function arsipPelanggan(btn){
 /* ---------- jadwal cor ---------- */
 function halamanJadwal(){
   isi('<div class="baris"><h1 style="margin:0">Jadwal Cor</h1><button class="btn btn-amber tetap" onclick="formJadwal()">＋ Tambah</button></div><div id="daftarJadwal"><p>Memuat…</p></div>');
+  var dariCache=cacheAmbil('jadwal');
+  if(dariCache)renderJadwal(dariCache);
   api('jadwalList',{}).then(function(d){
+    cacheSimpan('jadwal',d);
+    if(S.halaman==='jadwal')renderJadwal(d);
+  }).catch(function(e){if(!dariCache)gagalMuat(e)});
+}
+function renderJadwal(d){
     S.saranTipe=d.saranTipe;
     if(!d.items.length){document.getElementById('daftarJadwal').innerHTML='<div class="kartu">Belum ada jadwal cor. Jadwal juga otomatis tercatat saat hasil follow-up dipilih <b>Ada Jadwal Cor</b>.</div>';return}
     document.getElementById('daftarJadwal').innerHTML=d.items.map(function(j){
@@ -572,7 +603,6 @@ function halamanJadwal(){
       (j.catatan?'<div class="kecil">'+esc(j.catatan)+'</div>':'')+
       '<div style="height:8px"></div><button class="btn btn-garis btn-kecil" onclick="formJadwal(\''+esc(j.id)+'\')">Edit</button></div>'}).join('');
     S.daftarJadwal=d.items;
-  }).catch(gagalMuat);
 }
 function formJadwal(id){
   var j=id?(S.daftarJadwal||[]).filter(function(x){return x.id===id})[0]:null;
@@ -605,7 +635,7 @@ function simpanJadwal(btn,id){
   if(S.profil.peran!=='pic'){j.harga=document.getElementById('fjHarga').value;j.dp=document.getElementById('fjDP').value;
     j.statusBayar=document.getElementById('fjStatusBayar').value}
   var selesai=sibuk(btn,'Menyimpan…');
-  api('jadwalSimpan',{jadwal:j}).then(function(){tutupModal();toast('Jadwal tersimpan ✓');halamanJadwal()})
+  api('jadwalSimpan',{jadwal:j}).then(function(){cacheHapus('jadwal');cacheHapus('dashboard');tutupModal();toast('Jadwal tersimpan ✓');halamanJadwal()})
   .catch(function(e){selesai();toast(e.message)});
 }
 
@@ -617,7 +647,14 @@ function halamanLaporan(){
     return '<button class="chip'+(rentangLaporan===r[0]?' pilih':'')+'" onclick="rentangLaporan=\''+r[0]+'\';halamanLaporan()">'+r[1]+'</button>'}).join('')+
   (S.profil.peran!=='pic'?'<button class="btn btn-garis btn-kecil tetap" onclick="eksporCSV(this,\'laporan\')">⬇️ Ekspor CSV</button>':'')+
   '</div><div id="isiLaporan"><p>Memuat…</p></div>');
+  var dariCache=cacheAmbil('laporan_'+rentangLaporan);
+  if(dariCache)renderLaporan(dariCache);
   api('laporan',{rentang:rentangLaporan}).then(function(d){
+    cacheSimpan('laporan_'+rentangLaporan,d);
+    if(S.halaman==='laporan')renderLaporan(d);
+  }).catch(function(e){if(!dariCache)gagalMuat(e)});
+}
+function renderLaporan(d){
     var maks=Math.max(1,Math.max.apply(null,d.perPic.map(function(p){return p.dihubungi})));
     document.getElementById('isiLaporan').innerHTML=
       '<p class="kecil">Periode '+esc(d.dari)+' s.d. '+esc(d.sampai)+'</p>'+
@@ -630,7 +667,6 @@ function halamanLaporan(){
          ['Follow-up terlewat',p.followUpTerlewat],['Target/hari',p.targetHarian||'—']]
         .map(function(x){return '<div><div class="angka" style="font-size:24px">'+x[1]+'</div><span class="kecil">'+x[0]+'</span></div>'}).join('')+'</div>'+
         (p.nilaiJadwal!==undefined?'<p class="kecil" style="margin-bottom:0">Nilai jadwal '+rp(p.nilaiJadwal)+' · Belum lunas '+rp(p.belumLunas)+'</p>':'')+'</div>'}).join('');
-  }).catch(gagalMuat);
 }
 function eksporCSV(btn,jenis){
   var selesai=sibuk(btn,'Menyiapkan…');
@@ -646,7 +682,14 @@ function halamanTemplate(){
   isi('<h1>Template WA</h1><p class="kecil">'+(S.profil.peran==='pic'
     ?'Template aktif yang dipakai bergiliran otomatis. Teks masih bisa diubah di WhatsApp sebelum dikirim.'
     :'Aktif/nonaktifkan dan edit template di sini. PIC hanya memakai yang aktif.')+'</p><div id="daftarTemplate"><p>Memuat…</p></div>');
+  var dariCache=cacheAmbil('template');
+  if(dariCache)renderTemplate(dariCache);
   api('templateList').then(function(rows){
+    cacheSimpan('template',rows);
+    if(S.halaman==='template')renderTemplate(rows);
+  }).catch(function(e){if(!dariCache)gagalMuat(e)});
+}
+function renderTemplate(rows){
     S.daftarTemplate=rows;
     var perSegmen={};
     rows.forEach(function(t){(perSegmen[t.segmen]=perSegmen[t.segmen]||[]).push(t)});
@@ -660,10 +703,9 @@ function halamanTemplate(){
         '<p style="margin:8px 0">'+esc(t.isi)+'</p>'+
         (S.profil.peran!=='pic'?'<button class="btn btn-garis btn-kecil" onclick="formTemplate(\''+esc(t.id)+'\')">Edit teks</button>':'')+'</div>'}).join('');
     }).join('');
-  }).catch(gagalMuat);
 }
 function toggleTemplate(el,id){
-  api('templateSimpan',{id:id,aktif:el.checked}).then(function(){toast(el.checked?'Template diaktifkan':'Template dinonaktifkan')})
+  api('templateSimpan',{id:id,aktif:el.checked}).then(function(){cacheHapus('template');toast(el.checked?'Template diaktifkan':'Template dinonaktifkan')})
   .catch(function(e){el.checked=!el.checked;toast(e.message)});
 }
 function formTemplate(id){
@@ -677,7 +719,7 @@ function formTemplate(id){
 function simpanTemplate(btn,id){
   var selesai=sibuk(btn,'Menyimpan…');
   api('templateSimpan',{id:id,judul:document.getElementById('ftJudul').value,isi:document.getElementById('ftIsi').value})
-  .then(function(){tutupModal();toast('Template tersimpan ✓');halamanTemplate()})
+  .then(function(){cacheHapus('template');tutupModal();toast('Template tersimpan ✓');halamanTemplate()})
   .catch(function(e){selesai();toast(e.message)});
 }
 
@@ -795,7 +837,27 @@ function halamanLainnya(){
   item.map(function(m){return '<button class="pelanggan-item" onclick="keHalaman(\''+m.id+'\')"><b>'+m.ikon+' '+m.label+'</b></button>'}).join('')+
   '<button class="pelanggan-item" onclick="tampilGantiPassword(false)"><b>🔒 Ganti Password</b></button>'+
   '<button class="pelanggan-item" onclick="pasangAplikasi()"><b>📲 Pasang Aplikasi di HP</b><br><span class="kecil">Biar bisa dibuka dari layar utama seperti aplikasi biasa.</span></button>'+
+  '<button class="pelanggan-item" onclick="konfirmasiHapusCache()"><b>🧹 Hapus Cache Perangkat</b><br><span class="kecil">Data simpanan lokal ('+ukuranCache()+' KB) supaya aplikasi cepat. Hapus kalau HP dipakai bergantian; login berikutnya sekali lebih lambat.</span></button>'+
   '<div style="height:8px"></div><button class="btn btn-merah" style="width:100%" onclick="keluar()">Keluar</button>');
+}
+function ukuranCache(){
+  var total=0;
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+    if(k&&(k.indexOf('crm_cache_')===0||k.indexOf('crm_dash_')===0||k==='crm_awal'))
+      total+=(localStorage.getItem(k)||'').length}
+  return Math.max(1,Math.round(total/1024));
+}
+function konfirmasiHapusCache(){
+  modal('<h2>Hapus Cache Perangkat?</h2><p>Data simpanan lokal di HP/laptop ini dihapus. Data di server aman, tidak ada yang hilang. Login berikutnya aplikasi mengunduh ulang di belakang layar.</p>'+
+  '<button class="btn btn-merah" style="width:100%" onclick="hapusCachePerangkat()">Ya, Hapus Cache</button>'+
+  '<div style="height:10px"></div><button class="btn btn-garis" style="width:100%" onclick="tutupModal()">Batal</button>');
+}
+function hapusCachePerangkat(){
+  var kunci=[];
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+    if(k&&(k.indexOf('crm_cache_')===0||k.indexOf('crm_dash_')===0||k==='crm_awal'))kunci.push(k)}
+  kunci.forEach(function(k){localStorage.removeItem(k)});
+  S.antreanSiap=null;S.cacheTerakhir=0;tutupModal();toast('Cache perangkat dihapus ✓');halamanLainnya();
 }
 var promptPasang=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptPasang=e});
@@ -809,9 +871,10 @@ function pasangAplikasi(){
 /* ---------- mulai ---------- */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 if(S.token&&S.profil){
+  if(S.profil.wajibGantiPassword)tampilGantiPassword(true);else tampilAplikasi();
   api('me').then(function(p){S.profil=p;localStorage.setItem('crm_profil',JSON.stringify(p));
-    if(p.wajibGantiPassword)tampilGantiPassword(true);else tampilAplikasi();
-  }).catch(function(){tampilLogin()});
+    if(p.wajibGantiPassword&&S.halaman!=='gantiPassword')tampilGantiPassword(true);
+  }).catch(function(){/* sesi berakhir: api() sudah mengarahkan ke login; cache perangkat tetap disimpan */});
 }else tampilLogin();
 </script>
 </body>
