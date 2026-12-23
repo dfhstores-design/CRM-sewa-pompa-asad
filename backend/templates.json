@@ -1,0 +1,482 @@
+[
+ [
+  "TPL-01",
+  "Silaturahmi Rekanan Lama",
+  "Sapa kembali 1",
+  "Halo {sapaan}, salam kenal dan sehat selalu. Saya {pic} dari penyewaan pompa beton (concrete pump). Dulu kita pernah bekerja sama untuk pengecoran {proyek}. Izin menyapa kembali — apakah dalam waktu dekat ada jadwal pengecoran yang bisa kami bantu siapkan unit pompanya? Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-02",
+  "Silaturahmi Rekanan Lama",
+  "Sapa kembali 2",
+  "{salam_waktu} {sapaan}, semoga proyeknya lancar selalu. Saya {pic} dari rental pompa beton. Melihat catatan kerja sama kita {proyek}, saya ingin silaturahmi kembali. Barangkali bulan ini ada proyek cor dak atau lantai yang membutuhkan pompa beton? Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-03",
+  "Silaturahmi Rekanan Lama",
+  "Sapa kembali 3",
+  "{salam_waktu} {sapaan}. Saya {pic} dari tim pompa beton. Melanjutkan histori kerja sama kita {proyek}, kami siap kembali membantu kebutuhan pompa beton untuk proyek Bapak/Ibu saat ini. Sedang pegang proyek di area mana sekarang, Pak/Bu? Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-04",
+  "Silaturahmi Rekanan Lama",
+  "Sapa kembali 4",
+  "Halo {sapaan}, apa kabar? Saya {pic} dari sewa pompa beton. Dulu tim kami pernah melayani pengecoran {proyek}. Semoga hasilnya dulu memuaskan. Kalau dalam waktu dekat ada rencana cor lagi, kabari saya saja ya untuk penjadwalan unit. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-05",
+  "Silaturahmi Rekanan Lama",
+  "Sapa kembali 5",
+  "Salam sukses {sapaan}. Saya {pic} dari layanan pompa beton. Mengingat kerja sama pengecoran kita {proyek}, saya ingin memastikan nomor ini tetap terhubung kalau sewaktu-waktu Bapak/Ibu membutuhkan unit pompa beton lagi di area Jabodetabek. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-06",
+  "Penawaran Rekanan",
+  "Tanya kebutuhan penawaran 1",
+  "{salam_waktu} {sapaan}. Saya {pic} dari sewa pompa beton. Karena {sapaan} sudah tercatat sebagai rekanan lama kami sejak proyek {proyek}, kalau nanti butuh penawaran untuk proyek berikutnya, saya bisa bantu siapkan. Apakah sedang ada rencana pengecoran dalam waktu dekat? Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-07",
+  "Penawaran Rekanan",
+  "Tanya kebutuhan penawaran 2",
+  "Halo {sapaan}, semoga sehat selalu. Saya {pic} dari pompa beton. Untuk pelanggan lama kami seperti pada proyek {proyek}, kami usahakan bantu carikan jadwal unit yang paling pas. Apakah ada rencana pengecoran dalam waktu dekat? Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-08",
+  "Penawaran Rekanan",
+  "Tanya kebutuhan penawaran 3",
+  "{salam_waktu} {sapaan}. Saya {pic} dari rental pompa beton. Terima kasih atas kerja sama kita dulu {proyek}. Kalau proyek berikutnya sudah mulai disiapkan, boleh saya bantu hitungkan kebutuhan unit pompanya? Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-09",
+  "Penawaran Rekanan",
+  "Tanya kebutuhan penawaran 4",
+  "Halo {sapaan}, saya {pic} dari pompa beton. Mengingat riwayat kerja sama kita {proyek}, kabari saya ya Pak/Bu kalau sedang menyusun rencana pengecoran — saya bantu cekkan pilihan unit dan jadwalnya. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-10",
+  "Penawaran Rekanan",
+  "Tanya kebutuhan penawaran 5",
+  "Salam hangat {sapaan}. Saya {pic} dari penyewaan pompa beton. Sebagai mitra lama sejak proyek {proyek}, Bapak/Ibu kami prioritaskan untuk pengecekan jadwal unit. Apakah minggu-minggu ini ada agenda cor? Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-11",
+  "Cek Jadwal",
+  "Cek jadwal cor 1",
+  "Halo {sapaan}, saya {pic} dari sewa pompa beton (rekanan proyek {proyek}). Izin menanyakan, minggu ini atau bulan depan apakah sudah ada jadwal pengecoran yang sedang disiapkan? Kami bisa bantu cekkan jadwal unit lebih awal supaya tidak bentrok. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-12",
+  "Cek Jadwal",
+  "Cek jadwal cor 2",
+  "{salam_waktu} {sapaan}. Saya {pic} dari pompa beton. Sekadar cek jadwal dengan mitra-mitra lama kami setelah proyek {proyek}. Apakah proyek Bapak/Ibu yang berjalan saat ini sudah mendekati tahap pengecoran? Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-13",
+  "Cek Jadwal",
+  "Cek jadwal cor 3",
+  "Halo {sapaan}, sehat selalu ya. Saya {pic} dari rental pompa beton. Kalau minggu ini ada rencana cor pondasi, sloof, atau dak, tim kami siap membantu. Kira-kira kapan jadwal cor terdekatnya, Pak/Bu? Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-14",
+  "Cek Jadwal",
+  "Cek jadwal cor 4",
+  "{salam_waktu} {sapaan}. Saya {pic} dari bagian penjadwalan pompa beton. Menyambung data proyek {proyek}, kami sedang menyusun antrean unit untuk minggu ini. Apakah proyek Bapak/Ibu ada yang perlu dimasukkan ke jadwal kami? Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-15",
+  "Cek Jadwal",
+  "Cek jadwal cor 5",
+  "{salam_waktu} {sapaan}. Saya {pic} dari sewa pompa beton. Izin konfirmasi singkat, apakah bulan ini ada proyek aktif yang butuh pompa beton seperti saat {proyek}? Kami siap bantu cekkan kebutuhan unitnya. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-16",
+  "Info Armada",
+  "Info pilihan unit 1",
+  "Halo {sapaan}, saya {pic} dari pompa beton. Sekadar menginfokan, pilihan unit kami antara lain pompa mini, standar, dan long boom untuk area Jabodetabek — ketersediaannya bisa saya cekkan sesuai tanggal cor Bapak/Ibu. Kalau ada kelanjutan proyek setelah {proyek}, langsung hubungi saya ya. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-17",
+  "Info Armada",
+  "Info pilihan unit 2",
+  "{salam_waktu} {sapaan}. Saya {pic} dari rental pompa beton. Melanjutkan relasi kita sejak {proyek}, kalau proyek berikutnya butuh pompa beton, kabari saya tanggal dan lokasinya ya — saya cekkan unit yang paling sesuai. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-18",
+  "Info Armada",
+  "Info pilihan unit 3",
+  "Halo {sapaan}, semoga aktivitas di proyek lancar. Saya {pic} dari pompa beton. Untuk area sekitar lokasi {proyek} dan Jabodetabek, unit long boom dan standar biasanya jadi pilihan untuk cor dak dan lantai. Butuh unit untuk tanggal berapa, Pak/Bu? Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-19",
+  "Info Armada",
+  "Info pilihan unit 4",
+  "Salam sukses {sapaan}. Saya {pic} dari sewa pompa beton. Mengingat histori proyek {proyek}, kami siap membantu pengecoran gedung, gudang, maupun perumahan yang sedang Bapak/Ibu garap saat ini. Boleh info lokasi dan rencana tanggal cornya? Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-20",
+  "Info Armada",
+  "Info pilihan unit 5",
+  "{salam_waktu} {sapaan}. Saya {pic} dari layanan pompa beton. Apabila proyek Bapak/Ibu berikutnya setelah {proyek} membutuhkan pompa mini atau long boom, simpan kontak saya ya Pak/Bu — saya bantu cekkan jadwal unitnya. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-21",
+  "Lapangan",
+  "Sapa tim lapangan 1",
+  "Halo {sapaan}, sehat dan lancar terus proyeknya di lapangan. Saya {pic} dari sewa pompa beton yang dulu pernah membantu {proyek}. Kalau ada cor dak, ruko, atau rumah lagi, jangan sungkan kabari saya ya. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-22",
+  "Lapangan",
+  "Sapa tim lapangan 2",
+  "{salam_waktu} {sapaan}. Saya {pic} dari rental pompa beton. Bagaimana kabar tim proyek setelah {proyek} dulu? Sekarang lagi pegang kerjaan di daerah mana? Kalau butuh pompa beton, kontak saya langsung ya. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-23",
+  "Lapangan",
+  "Sapa tim lapangan 3",
+  "{salam_waktu} {sapaan}. Saya {pic} dari pompa beton. Dulu kita pernah bareng waktu pengecoran {proyek}. Kalau sekarang ada proyek baru yang mau ngecor, kabari saya ya Pak, biar kami bantu siapkan unit dan operatornya. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-24",
+  "Lapangan",
+  "Sapa tim lapangan 4",
+  "Halo {sapaan}, semangat terus di proyek. Saya {pic} dari pompa beton. Mengingat kerja sama kita {proyek}, kalau teman-teman mandor atau pelaksana ada yang butuh pompa mini atau standar minggu ini, langsung WA saya saja ya Pak. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-25",
+  "Lapangan",
+  "Sapa tim lapangan 5",
+  "Siang {sapaan}, semoga rezekinya makin lancar dan proyeknya nambah terus. Saya {pic} dari sewa pompa beton (histori {proyek}). Kapan ada jadwal cor lagi nih Pak? Kami siap bantu supaya pekerjaan di lapangan cepat beres. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-26",
+  "Korporat / PT",
+  "Penawaran resmi 1",
+  "Dengan hormat {sapaan}, perkenalkan saya {pic} dari marketing rental pompa beton. Merujuk riwayat pengadaan pompa beton {proyek}, kami bermaksud memperbarui penawaran resmi untuk kebutuhan proyek perusahaan Bapak/Ibu saat ini. Apakah berkenan kami kirimkan via WA atau email? Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-27",
+  "Korporat / PT",
+  "Penawaran resmi 2",
+  "{salam_waktu} {sapaan}. Saya {pic} dari penyewaan pompa beton. Melanjutkan kerja sama pengadaan unit sebelumnya {proyek}, kami siap mendukung proyek berjalan di perusahaan Bapak/Ibu. Boleh saya tahu proyek terdekat yang akan masuk tahap pengecoran? Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-28",
+  "Korporat / PT",
+  "Penawaran resmi 3",
+  "Halo {sapaan}. Saya {pic} dari rental pompa beton. Berdasarkan catatan vendor kami pada proyek {proyek}, izin menanyakan apakah saat ini perusahaan Bapak/Ibu sedang membutuhkan penawaran pembanding untuk sewa pompa beton? Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-29",
+  "Korporat / PT",
+  "Penawaran resmi 4",
+  "{salam_waktu} {sapaan}. Saya {pic} dari layanan pompa beton. Sebagai mitra vendor yang pernah menyuplai unit {proyek}, kami siap menyiapkan penawaran untuk proyek-proyek perusahaan Bapak/Ibu tahun ini. Kebutuhan terdekatnya untuk lokasi mana, Pak/Bu? Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-30",
+  "Korporat / PT",
+  "Penawaran resmi 5",
+  "Salam profesional {sapaan}. Saya {pic} dari sewa pompa beton. Menyambung histori proyek {proyek}, jika tim estimasi atau purchasing membutuhkan penawaran sewa pompa standar, long boom, atau portable untuk proyek baru, kami siap mengirimkan surat penawarannya. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-31",
+  "Teknis / Lokasi Sulit",
+  "Akses sempit",
+  "Halo {sapaan}, saya {pic} dari sewa pompa beton (rekanan {proyek}). Sekadar menginfokan, kalau saat ini Bapak/Ibu menangani proyek di jalan akses sempit atau perumahan padat, unit pompa mini dan pompa kodok (portable) bisa jadi pilihan. Boleh kirim info lokasinya, saya bantu cekkan kesesuaiannya. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-32",
+  "Teknis / Lokasi Sulit",
+  "Cek kebutuhan unit",
+  "{salam_waktu} {sapaan}. Saya {pic} dari pompa beton. Belajar dari berbagai medan proyek termasuk saat {proyek}, kami bisa bantu perkirakan kebutuhan bentangan boom dan jumlah pipa dari info atau foto lokasi proyek Bapak/Ibu sekarang. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-33",
+  "Teknis / Lokasi Sulit",
+  "Jarak jauh / bertingkat",
+  "Halo {sapaan}, apa kabar? Saya {pic} dari rental pompa beton. Apabila proyek Bapak/Ibu setelah {proyek} membutuhkan pengecoran jarak jauh atau gedung bertingkat, kabari saya ya — saya cekkan pilihan unit pompa kodok atau long boom yang sesuai. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-34",
+  "Teknis / Lokasi Sulit",
+  "Jadwal malam",
+  "{salam_waktu} {sapaan}. Saya {pic} dari operasional pompa beton. Mengingat kerja sama kita {proyek}, untuk rencana pengecoran malam maupun siang hari, boleh info tanggalnya lebih awal ya Pak/Bu supaya jadwal unit bisa kami siapkan. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-35",
+  "Teknis / Lokasi Sulit",
+  "Koordinasi hari-H",
+  "Halo {sapaan}, saya {pic} dari layanan pompa beton. Seperti pada proyek {proyek} dulu, kami usahakan koordinasi kedatangan unit rapi di hari-H supaya pengecoran berjalan lancar. Proyek berikutnya rencananya cor apa, Pak/Bu? Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-36",
+  "Silaturahmi Ringan",
+  "Silaturahmi 1",
+  "{salam_waktu} {sapaan}. Saya {pic} dari sewa pompa beton. Tidak ada hal mendesak, hanya ingin menyambung silaturahmi karena dulu kita pernah bermitra {proyek}. Semoga Bapak/Ibu sekeluarga dan seluruh tim proyek selalu sehat dan lancar rezekinya. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-37",
+  "Silaturahmi Ringan",
+  "Silaturahmi 2",
+  "Halo {sapaan}, selamat beraktivitas. Saya {pic} dari rental pompa beton. Kebetulan sedang mengecek arsip proyek lama {proyek}, jadi teringat untuk menyapa Bapak/Ibu. Mohon disimpan nomor saya ini ya Pak/Bu, barangkali suatu saat butuh pompa beton lagi. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-38",
+  "Silaturahmi Ringan",
+  "Silaturahmi 3",
+  "{salam_waktu} {sapaan}. Saya {pic} dari tim pompa beton. Semoga proyek-proyek yang sedang dikerjakan bulan ini berjalan mulus. Kalau nanti sudah masuk tahap pengecoran seperti waktu {proyek}, jangan ragu hubungi saya ya. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-39",
+  "Silaturahmi Ringan",
+  "Silaturahmi 4",
+  "Halo {sapaan}, salam hangat dari saya {pic} (sewa pompa beton). Terima kasih pernah mempercayakan pengecoran {proyek} kepada tim kami dulu. Kapan pun ada proyek baru yang butuh pompa beton di Jabodetabek, saya siap membantu. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-40",
+  "Silaturahmi Ringan",
+  "Silaturahmi 5",
+  "{salam_waktu} {sapaan}, semoga harinya menyenangkan. Saya {pic} dari rental pompa beton. Sekadar menyapa mitra-mitra kami sejak proyek {proyek}. Sukses selalu untuk seluruh proyeknya tahun ini, Pak/Bu. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-41",
+  "Follow-up Lanjutan",
+  "Follow-up belum balas 1",
+  "{salam_waktu} {sapaan}, saya {pic} dari sewa pompa beton. Izin follow-up pesan saya sebelumnya — barangkali terlewat. Apakah dalam waktu dekat ada rencana pengecoran yang bisa kami bantu? Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-42",
+  "Follow-up Lanjutan",
+  "Follow-up belum balas 2",
+  "Halo {sapaan}, {pic} dari pompa beton. Sekadar mengingatkan kembali, kalau proyek Bapak/Ibu sudah masuk tahap cor, saya siap bantu cekkan jadwal unitnya. Rencana cornya kapan, Pak/Bu? Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-43",
+  "Follow-up Lanjutan",
+  "Follow-up belum balas 3",
+  "{salam_waktu} {sapaan}. Saya {pic}, rekanan pengecoran {proyek} dulu. Kemarin saya sempat menyapa, mungkin Bapak/Ibu sedang sibuk di lapangan. Kalau ada jadwal cor terdekat, kabari saya saja ya. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-44",
+  "Follow-up Lanjutan",
+  "Follow-up belum balas 4",
+  "Halo {sapaan}, semoga sehat selalu. Saya {pic} dari rental pompa beton. Izin bertanya singkat saja: bulan ini ada proyek yang butuh pompa beton, Pak/Bu? Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-45",
+  "Follow-up Lanjutan",
+  "Follow-up belum balas 5",
+  "{salam_waktu} {sapaan}, saya {pic} dari sewa pompa beton. Pesan ini follow-up terakhir dari saya untuk sementara — kalau nanti butuh unit pompa, nomor saya ini bisa dihubungi kapan saja. Terima kasih, Pak/Bu. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-46",
+  "Prospek Hangat",
+  "Prospek respon positif 1",
+  "Halo {sapaan}, saya {pic} dari sewa pompa beton. Senang kemarin Bapak/Ibu berkenan membalas. Supaya jadwal unitnya aman, boleh saya tahu perkiraan tanggal cor dan lokasinya? Saya bantu siapkan dari sekarang. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-47",
+  "Prospek Hangat",
+  "Prospek respon positif 2",
+  "{salam_waktu} {sapaan}, {pic} dari pompa beton. Melanjutkan obrolan kita, untuk proyek berikutnya kira-kira cor apa dan volume berapa, Pak/Bu? Biar saya cekkan unit yang paling pas. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-48",
+  "Prospek Hangat",
+  "Prospek respon positif 3",
+  "Halo {sapaan}, terima kasih respon baiknya kemarin. Saya {pic} dari rental pompa beton. Kalau tanggal cornya sudah pasti, kabari saya ya — saya bantu amankan jadwal unitnya lebih awal. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-49",
+  "Prospek Hangat",
+  "Prospek respon positif 4",
+  "{salam_waktu} {sapaan}, saya {pic}. Dulu kita kerja sama {proyek} dan kemarin Bapak/Ibu sempat merespon positif. Proyek yang sekarang sedang jalan di daerah mana, Pak/Bu? Siapa tahu kami bisa bantu lagi. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-50",
+  "Prospek Hangat",
+  "Prospek respon positif 5",
+  "Halo {sapaan}, {pic} dari sewa pompa beton. Izin menanyakan kelanjutan rencana cor yang kemarin sempat dibahas — apakah sudah ada tanggalnya? Saya siap bantu siapkan unitnya. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-51",
+  "Perkenalan Baru",
+  "Perkenalan 1",
+  "{salam_waktu} {sapaan}, salam kenal. Saya {pic} dari penyewaan pompa beton untuk area Jabodetabek. Izin memperkenalkan diri — kalau Bapak/Ibu ada rencana pengecoran dak, lantai, atau pondasi, kami siap membantu. Boleh saya simpan nomor ini untuk info jadwal unit? Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-52",
+  "Perkenalan Baru",
+  "Perkenalan 2",
+  "Halo {sapaan}, perkenalkan saya {pic} dari rental pompa beton. Kami biasa membantu pengecoran rumah, ruko, gudang, dan proyek gedung. Kalau dalam waktu dekat ada jadwal cor, kabari saya saja ya Pak/Bu. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-53",
+  "Perkenalan Baru",
+  "Perkenalan 3",
+  "{salam_waktu} {sapaan}. Saya {pic} dari tim pompa beton. Izin menyapa, barangkali Bapak/Ibu sedang menyiapkan proyek dan butuh unit pompa mini, standar, atau long boom — saya bisa bantu cekkan ketersediaannya. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-54",
+  "Perkenalan Baru",
+  "Perkenalan 4",
+  "Halo {sapaan}, salam kenal dari saya {pic} (sewa pompa beton). Sekadar memperkenalkan layanan kami untuk pengecoran di Jabodetabek. Kalau nanti ada kebutuhan, jangan sungkan WA saya ya Pak/Bu. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-55",
+  "Perkenalan Baru",
+  "Perkenalan 5",
+  "{salam_waktu} {sapaan}, saya {pic} dari pompa beton. Mohon izin memperkenalkan diri sebagai kontak untuk kebutuhan sewa pompa beton. Proyek Bapak/Ibu saat ini sedang berjalan di area mana? Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-56",
+  "Perencanaan Awal Bulan",
+  "Perencanaan 1",
+  "Halo {sapaan}, saya {pic} dari sewa pompa beton. Awal bulan ini kami sedang menyusun jadwal unit — apakah proyek Bapak/Ibu ada rencana cor bulan ini yang perlu kami siapkan? Dulu kita pernah kerja sama {proyek}. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-57",
+  "Perencanaan Awal Bulan",
+  "Perencanaan 2",
+  "{salam_waktu} {sapaan}, {pic} dari pompa beton. Kalau Bapak/Ibu sedang menyusun rencana kerja bulan ini dan ada tahap pengecoran, boleh info perkiraan tanggalnya ya, biar jadwal unit tidak bentrok. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-58",
+  "Perencanaan Awal Bulan",
+  "Perencanaan 3",
+  "Halo {sapaan}, semoga bulan ini proyeknya lancar. Saya {pic} dari rental pompa beton, rekanan {proyek} dulu. Ada agenda cor yang sudah terjadwal bulan ini, Pak/Bu? Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-59",
+  "Perencanaan Awal Bulan",
+  "Perencanaan 4",
+  "{salam_waktu} {sapaan}. Saya {pic} dari sewa pompa beton. Sekadar cek perencanaan: proyek Bapak/Ibu berikutnya kira-kira mulai cor kapan? Kami siap bantu dari tahap penjadwalan. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-60",
+  "Perencanaan Awal Bulan",
+  "Perencanaan 5",
+  "Halo {sapaan}, saya {pic}. Mengingat kerja sama kita {proyek}, izin menanyakan rencana pengecoran terdekat Bapak/Ibu supaya kami bisa siapkan unit dan operatornya dengan rapi. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-61",
+  "Musim Hujan",
+  "Musim hujan 1",
+  "{salam_waktu} {sapaan}, saya {pic} dari sewa pompa beton. Musim hujan begini jadwal cor sering geser-geser — kalau proyek Bapak/Ibu ada rencana cor dan butuh jadwal yang fleksibel, kabari saya ya, kita atur tanggalnya bareng. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-62",
+  "Musim Hujan",
+  "Musim hujan 2",
+  "Halo {sapaan}, {pic} dari pompa beton. Semoga proyeknya tetap lancar meski sering hujan. Kalau ada pengecoran yang tertunda dan mau dijadwalkan ulang, saya siap bantu cekkan unitnya. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-63",
+  "Musim Hujan",
+  "Musim hujan 3",
+  "{salam_waktu} {sapaan}. Saya {pic}, rekanan pengecoran {proyek} dulu. Di musim hujan ini, kalau Bapak/Ibu butuh pompa beton untuk cor yang mengejar cuaca cerah, info saya lebih awal ya Pak/Bu. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-64",
+  "Musim Hujan",
+  "Musim hujan 4",
+  "Halo {sapaan}, semoga sehat selalu di lapangan. Saya {pic} dari rental pompa beton. Ada rencana cor dalam waktu dekat ini? Kami bantu siapkan unitnya menyesuaikan kondisi cuaca di lokasi. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-65",
+  "Musim Hujan",
+  "Musim hujan 5",
+  "{salam_waktu} {sapaan}, saya {pic} dari sewa pompa beton. Sekadar menyapa di musim hujan — kalau proyek Bapak/Ibu masuk tahap pengecoran, jangan sungkan hubungi saya untuk penjadwalan unit. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-66",
+  "Rumah & Renovasi",
+  "Rumah tinggal 1",
+  "Halo {sapaan}, saya {pic} dari sewa pompa beton. Dulu kita pernah kerja sama {proyek}. Kalau sekarang ada rencana cor dak rumah, lantai dua, atau renovasi, unit pompa mini kami bisa masuk gang perumahan. Kabari saya saja ya Pak/Bu. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-67",
+  "Rumah & Renovasi",
+  "Rumah tinggal 2",
+  "{salam_waktu} {sapaan}, {pic} dari pompa beton. Barangkali Bapak/Ibu atau kenalan sedang bangun/renovasi rumah dan butuh pompa beton untuk cor dak — saya siap bantu cekkan jadwal dan unit yang sesuai. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-68",
+  "Rumah & Renovasi",
+  "Rumah tinggal 3",
+  "Halo {sapaan}, semoga sehat selalu. Saya {pic} dari rental pompa beton. Untuk cor rumah tinggal biasanya pompa mini atau kodok yang paling praktis. Ada rencana cor di rumah atau proyek perumahan, Pak/Bu? Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-69",
+  "Rumah & Renovasi",
+  "Rumah tinggal 4",
+  "{salam_waktu} {sapaan}. Saya {pic}, dulu membantu pengecoran {proyek}. Kalau ada proyek rumah, ruko, atau kos-kosan yang mau cor, hubungi saya ya — kami bantu siapkan unitnya. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-70",
+  "Rumah & Renovasi",
+  "Rumah tinggal 5",
+  "Halo {sapaan}, saya {pic} dari sewa pompa beton. Sekadar info, kami melayani pengecoran rumah tinggal sampai proyek gedung di Jabodetabek. Kalau ada kebutuhan cor, boleh WA saya kapan saja. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-71",
+  "Gudang & Pabrik",
+  "Komersial 1",
+  "{salam_waktu} {sapaan}, saya {pic} dari sewa pompa beton. Mengingat kerja sama kita {proyek}, izin menanyakan apakah ada rencana pengecoran lantai gudang, pabrik, atau area parkir dalam waktu dekat? Kami siap bantu siapkan unit long boom-nya. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-72",
+  "Gudang & Pabrik",
+  "Komersial 2",
+  "Halo {sapaan}, {pic} dari pompa beton. Untuk pengecoran volume besar seperti lantai gudang atau jalan lingkungan, penjadwalan unit lebih awal biasanya lebih aman. Proyek Bapak/Ibu berikutnya rencananya cor apa, Pak/Bu? Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-73",
+  "Gudang & Pabrik",
+  "Komersial 3",
+  "{salam_waktu} {sapaan}. Saya {pic} dari rental pompa beton, rekanan {proyek} dulu. Kalau perusahaan Bapak/Ibu ada proyek gudang/pabrik baru yang masuk tahap cor, boleh saya bantu siapkan penawarannya? Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-74",
+  "Gudang & Pabrik",
+  "Komersial 4",
+  "Halo {sapaan}, saya {pic}. Sekadar cek, apakah ada pekerjaan pengecoran area komersial atau industri yang sedang disiapkan tim Bapak/Ibu? Kami siap mendukung dari sisi unit pompa beton. Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-75",
+  "Gudang & Pabrik",
+  "Komersial 5",
+  "{salam_waktu} {sapaan}, saya {pic} dari sewa pompa beton. Dulu kami membantu {proyek}. Kalau ada kelanjutan proyek komersial berikutnya, kabari saya tanggal dan lokasinya ya, saya cekkan jadwal unitnya. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-76",
+  "Sapa Singkat",
+  "Sapa pendek 1",
+  "Halo {sapaan}, saya {pic} dari sewa pompa beton, dulu pernah bantu cor {proyek}. Ada jadwal cor lagi dalam waktu dekat, Pak/Bu? Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ],
+ [
+  "TPL-77",
+  "Sapa Singkat",
+  "Sapa pendek 2",
+  "{salam_waktu} {sapaan}, {pic} dari pompa beton. Sekadar menyapa — proyeknya lagi jalan di mana sekarang? Kalau butuh pompa, kabari saya ya. Kalau tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu."
+ ],
+ [
+  "TPL-78",
+  "Sapa Singkat",
+  "Sapa pendek 3",
+  "Halo {sapaan}, apa kabar? Saya {pic} (rental pompa beton). Bulan ini ada rencana pengecoran, Pak/Bu? Apabila Bapak/Ibu tidak ingin menerima pesan seperti ini lagi, silakan balas STOP."
+ ],
+ [
+  "TPL-79",
+  "Sapa Singkat",
+  "Sapa pendek 4",
+  "{salam_waktu} {sapaan}, saya {pic}. Dulu kita kerja sama {proyek}. Kalau ada cor lagi, saya siap bantu siapkan unitnya. Kalau pesan ini mengganggu, mohon maaf ya Pak/Bu — balas STOP saja, kami tidak hubungi lagi."
+ ],
+ [
+  "TPL-80",
+  "Sapa Singkat",
+  "Sapa pendek 5",
+  "Halo {sapaan}, salam sehat dari {pic} sewa pompa beton. Simpan nomor saya ya Pak/Bu, barangkali nanti butuh unit pompa beton lagi. Bila tidak berkenan dihubungi lagi, balas STOP saja ya Pak/Bu. Terima kasih."
+ ]
+]
