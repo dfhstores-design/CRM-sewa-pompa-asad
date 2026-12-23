@@ -153,31 +153,45 @@ setInterval(function(){
 },30000);
 
 /* ---------- login ---------- */
+function opsiPengguna(users){
+  var urut=users.slice().sort(function(a,b){return (a.peran==='super_admin'?1:0)-(b.peran==='super_admin'?1:0)});
+  return urut.map(function(u){
+    var label=u.peran==='super_admin'?'\u00A0':esc(u.nama);
+    return '<option value="'+esc(u.nama)+'">'+label+'</option>'}).join('');
+}
 function tampilLogin(){
+  // tampil seketika dari simpanan lokal; daftar segar menyusul di belakang layar
+  var cache=null;try{cache=JSON.parse(localStorage.getItem('crm_awal')||'null')}catch(e){}
+  var users=(cache&&cache.users&&cache.users.length)?cache.users
+    :[{nama:'Asad',peran:'admin'},{nama:'Fathan',peran:'pic'},{nama:'Abi',peran:'pic'},{nama:'Admin',peran:'super_admin'}];
+  var perluSetup=cache?!!cache.perluSetup:false;
   document.getElementById('app').innerHTML=
   '<div class="login-wrap"><div class="login-logo"><img src="icon-192.png" alt="">'+
   '<h1>CRM Pompa Asad</h1><p class="kecil">Follow-up pelanggan pompa beton, satu per satu, tanpa ribet.</p></div>'+
-  '<div class="kartu" id="loginKartu"><p>Memuat daftar pengguna…</p></div>'+
+  '<div class="kartu" id="loginKartu">'+
+    '<label for="loginNama">Siapa yang masuk?</label><select id="loginNama">'+opsiPengguna(users)+'</select>'+
+    '<label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Ketik password">'+
+    '<div style="height:16px"></div><button class="btn btn-amber" style="width:100%;min-height:60px;font-size:19px" onclick="prosesLogin(this)">Masuk</button>'+
+    '<span id="setupSlot">'+(perluSetup?'<div style="height:12px"></div><button class="btn btn-garis" style="width:100%" onclick="tampilSetupAdmin()">Admin pertama kali? Buat password Admin</button>':'')+'</span>'+
+  '</div>'+
   '<p class="kecil" style="text-align:center">Lupa password? Hubungi Admin atau Asad.</p></div>';
-  Promise.all([api('listUsers'),api('adminSetupStatus')]).then(function(hasil){
-    var users=hasil[0], perluSetup=hasil[1].perluSetup;
-    var urut=users.slice().sort(function(a,b){return (a.peran==='super_admin'?1:0)-(b.peran==='super_admin'?1:0)});
-    var opsi=urut.map(function(u){
-      var label=u.peran==='super_admin'?'\u00A0':esc(u.nama);
-      return '<option value="'+esc(u.nama)+'">'+label+'</option>'}).join('');
-    document.getElementById('loginKartu').innerHTML=
-      '<label for="loginNama">Siapa yang masuk?</label><select id="loginNama">'+opsi+'</select>'+
-      '<label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Ketik password">'+
-      '<div style="height:16px"></div><button class="btn btn-amber" style="width:100%;min-height:60px;font-size:19px" onclick="prosesLogin(this)">Masuk</button>'+
-      (perluSetup?'<div style="height:12px"></div><button class="btn btn-garis" style="width:100%" onclick="tampilSetupAdmin()">Admin pertama kali? Buat password Admin</button>':'');
-    document.getElementById('loginPassword').addEventListener('keydown',function(e){if(e.key==='Enter')prosesLogin(null)});
-  }).catch(function(e){document.getElementById('loginKartu').innerHTML='<p>'+esc(e.message)+'</p><button class="btn" onclick="tampilLogin()">Coba lagi</button>'});
+  document.getElementById('loginPassword').addEventListener('keydown',function(e){if(e.key==='Enter')prosesLogin(null)});
+  api('awal').then(function(d){
+    try{localStorage.setItem('crm_awal',JSON.stringify(d))}catch(e){}
+    var sel=document.getElementById('loginNama');if(!sel)return;
+    var dipilih=sel.value;
+    sel.innerHTML=opsiPengguna(d.users);
+    if([].some.call(sel.options,function(o){return o.value===dipilih}))sel.value=dipilih;
+    var slot=document.getElementById('setupSlot');
+    if(slot)slot.innerHTML=d.perluSetup?'<div style="height:12px"></div><button class="btn btn-garis" style="width:100%" onclick="tampilSetupAdmin()">Admin pertama kali? Buat password Admin</button>':'';
+  }).catch(function(){});
 }
 function prosesLogin(btn){
   var selesai=sibuk(btn,'Memeriksa…');
   api('login',{nama:document.getElementById('loginNama').value,password:document.getElementById('loginPassword').value})
   .then(function(d){S.token=d.token;localStorage.setItem('crm_token',d.token);S.profil=d.profil;
     localStorage.setItem('crm_profil',JSON.stringify(d.profil));S.terakhirAktif=Date.now();
+    if(d.dashboard)S.dashboardAwal=d.dashboard;
     if(d.profil.wajibGantiPassword)tampilGantiPassword(true);else tampilAplikasi();
   }).catch(function(e){selesai();toast(e.message)});
 }
@@ -269,8 +283,24 @@ function kartuTarget(t){
              :'<p class="kecil">Target harian belum diatur Admin/Asad.</p>')+'</div>';
 }
 function halamanBeranda(){
-  isi('<h1>Halo, '+esc(S.profil.nama)+' 👋</h1><p class="kecil">Memuat ringkasan hari ini…</p>');
+  if(S.dashboardAwal){var awal=S.dashboardAwal;S.dashboardAwal=null;renderBeranda(awal);siapkanAntrean();return}
+  var cache=null;try{cache=JSON.parse(localStorage.getItem('crm_dash_'+S.profil.nama)||'null')}catch(e){}
+  if(cache)renderBeranda(cache);
+  else isi('<h1>Halo, '+esc(S.profil.nama)+' 👋</h1><p class="kecil">Memuat ringkasan hari ini…</p>');
   api('dashboard').then(function(d){
+    try{localStorage.setItem('crm_dash_'+S.profil.nama,JSON.stringify(d))}catch(e){}
+    if(S.halaman==='beranda')renderBeranda(d);
+    siapkanAntrean();
+  }).catch(function(e){if(!cache)gagalMuat(e)});
+}
+function siapkanAntrean(){
+  if(!S.profil||S.profil.peran==='super_admin')return;
+  if(S.antreanSiap&&Date.now()-S.antreanSiap.waktu<120000)return;
+  api('pelangganList',{antrean:true,limit:50,offset:0}).then(function(d){
+    S.antreanSiap={data:d,waktu:Date.now()};
+  }).catch(function(){});
+}
+function renderBeranda(d){
     S.dashboard=d;
     var html='<h1>Halo, '+esc(S.profil.nama)+' 👋</h1>';
     if(d.jumlahPerluDilengkapi>0)
@@ -303,7 +333,6 @@ function halamanBeranda(){
         return '<div class="kartu"><b>'+esc(j.tanggal)+'</b> — '+esc(j.nama||'-')+'<br><span class="kecil">'+esc(j.lokasi||'')+' · '+esc(j.tipePompa||'tipe belum diisi')+' · PIC '+esc(j.pic)+'</span></div>'}).join('');
     }
     isi(html);
-  }).catch(gagalMuat);
 }
 function lihatPerluDilengkapi(){
   var d=S.dashboard;if(!d)return;
@@ -315,11 +344,13 @@ function lihatPerluDilengkapi(){
 
 /* ---------- antrean satu per satu ---------- */
 function mulaiAntrean(){
-  isi('<h1>Antrean Follow-up</h1><p>Menyiapkan pelanggan berikutnya…</p>');
-  api('pelangganList',{antrean:true,limit:50,offset:0}).then(function(d){
-    S.antrean=d.items;S.antreanTotal=d.total;S.antreanIdx=0;S.halaman='antrean';
+  function jalan(d){
+    S.antrean=d.items;S.antreanTotal=d.total;S.antreanIdx=0;S.halaman='antrean';S.antreanSiap=null;
     localStorage.setItem('crm_halaman','beranda');tampilAplikasi();
-  }).catch(gagalMuat);
+  }
+  if(S.antreanSiap&&Date.now()-S.antreanSiap.waktu<180000){jalan(S.antreanSiap.data);return}
+  isi('<h1>Antrean Follow-up</h1><p>Menyiapkan pelanggan berikutnya…</p>');
+  api('pelangganList',{antrean:true,limit:50,offset:0}).then(jalan).catch(gagalMuat);
 }
 function halamanAntrean(){
   if(!S.antrean.length){isi('<h1>Antrean kosong 🎉</h1><div class="kartu"><p>Tidak ada pelanggan di antrean saat ini.</p><button class="btn" onclick="keHalaman(\'beranda\')">Kembali ke Beranda</button></div>');return}
@@ -335,6 +366,7 @@ function halamanAntrean(){
     kartuPelanggan(p)+
     '<div id="aksiAntrean"><button class="btn btn-wa" onclick="siapkanWA(this)">💬 Kirim WhatsApp</button>'+
     '<div style="height:10px"></div><button class="btn btn-garis" style="width:100%" onclick="lewatiAntrean()">Lewati dulu, pelanggan berikutnya →</button></div>');
+  S.templateSiap={id:p.id,janji:api('templateAmbil',{id:p.id}).catch(function(){return null})};
 }
 function kartuPelanggan(p){
   return '<div class="kartu"><div class="baris"><h2 style="margin:0">'+esc(p.nama)+'</h2><span class="tetap badge badge-amber">'+esc(p.status)+'</span></div>'+
@@ -347,23 +379,29 @@ function kartuPelanggan(p){
 function lewatiAntrean(){S.antreanIdx++;halamanAntrean()}
 function siapkanWA(btn){
   var p=S.pelangganAktif,selesai=sibuk(btn,'Menyiapkan pesan…');
-  api('templateAmbil',{id:p.id}).then(function(t){
+  var janji=(S.templateSiap&&S.templateSiap.id===p.id&&!S.mintaTemplateBaru)
+    ?S.templateSiap.janji:api('templateAmbil',{id:p.id});
+  S.mintaTemplateBaru=false;
+  janji.then(function(t){
+    if(!t)return api('templateAmbil',{id:p.id}).then(function(t2){tampilPesanWA(p,t2)});
+    tampilPesanWA(p,t);
+  }).catch(function(e){selesai();toast(e.message)});
+}
+function tampilPesanWA(p,t){
     S.templateAktif=t;
     document.getElementById('aksiAntrean').innerHTML=
       '<div class="kartu"><b>Pesan untuk '+esc(p.nama)+'</b> <span class="badge">'+esc(t.segmen)+'</span>'+
       '<p class="kecil">Boleh diubah dulu sebelum dikirim.</p>'+
       '<textarea class="pesan" id="pesanWA">'+esc(t.pesan)+'</textarea>'+
       '<div style="height:12px"></div><button class="btn btn-wa" onclick="bukaWA(this)">Buka WhatsApp &amp; Kirim</button>'+
-      '<div style="height:10px"></div><button class="btn btn-garis" style="width:100%" onclick="siapkanWA(this)">🔀 Ganti pesan lain</button></div>';
-  }).catch(function(e){selesai();toast(e.message)});
+      '<div style="height:10px"></div><button class="btn btn-garis" style="width:100%" onclick="S.mintaTemplateBaru=true;siapkanWA(this)">🔀 Ganti pesan lain</button></div>';
 }
 function bukaWA(btn){
   var p=S.pelangganAktif,pesan=document.getElementById('pesanWA').value;
-  var selesai=sibuk(btn,'Mencatat…');
-  api('klikWA',{id:p.id,templateId:S.templateAktif?S.templateAktif.templateId:''}).then(function(){
-    window.open('https://wa.me/'+String(p.wa).replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(pesan),'_blank');
-    tampilHasil();
-  }).catch(function(e){selesai();toast(e.message)});
+  window.open('https://wa.me/'+String(p.wa).replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(pesan),'_blank');
+  tampilHasil();
+  api('klikWA',{id:p.id,templateId:S.templateAktif?S.templateAktif.templateId:''})
+    .catch(function(){toast('Pencatatan klik WA gagal, hasil tetap bisa disimpan di bawah')});
 }
 function tampilHasil(){
   var p=S.pelangganAktif;

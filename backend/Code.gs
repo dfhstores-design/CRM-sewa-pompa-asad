@@ -16,7 +16,7 @@ function doPost(e) {
   try { req = JSON.parse(e.postData.contents || '{}'); } catch (err) { return jsonOut_({ok:false,error:'Body bukan JSON valid'}); }
   try {
     var action = String(req.action || '');
-    var publik = ['listUsers','login','setupAdmin','adminSetupStatus'];
+    var publik = ['awal','listUsers','login','setupAdmin','adminSetupStatus'];
     var user = null;
     if (publik.indexOf(action) < 0) user = auth_(req.token);
     var hasil = route_(action, req, user);
@@ -32,6 +32,7 @@ function jsonOut_(o) {
 }
 function route_(action, req, user) {
   switch (action) {
+    case 'awal': return awal_();
     case 'listUsers': return listUsers_();
     case 'adminSetupStatus': return {perluSetup: !cariPengguna_('Admin').Password_Hash};
     case 'setupAdmin': return setupAdmin_(req);
@@ -163,6 +164,26 @@ function listUsers_() {
   return bacaTab_('PENGGUNA').rows.filter(function(r){return bool_(r.Aktif);})
     .map(function(r){return {nama:r.Username_Tampil, peran:r.Peran};});
 }
+function awal_() {
+  // satu panggilan untuk layar login: daftar pengguna + status setup Admin (tab dibaca sekali)
+  var rows = bacaTab_('PENGGUNA').rows;
+  var admin = null;
+  rows.forEach(function(r){ if (str_(r.Username_Tampil) === 'Admin') admin = r; });
+  return {
+    users: rows.filter(function(r){return bool_(r.Aktif);})
+      .map(function(r){return {nama:r.Username_Tampil, peran:r.Peran};}),
+    perluSetup: !(admin && admin.Password_Hash)
+  };
+}
+function bacaTemplate_() {
+  // template jarang berubah: cache 10 menit, dibuang saat templateSimpan
+  var cache = CacheService.getScriptCache();
+  var tersimpan = cache.get('template_wa_v1');
+  if (tersimpan) { try { return JSON.parse(tersimpan); } catch (e) {} }
+  var rows = bacaTab_('TEMPLATE_WA').rows;
+  try { cache.put('template_wa_v1', JSON.stringify(rows), 600); } catch (e) {}
+  return rows;
+}
 function login_(req) {
   var user = cariPengguna_(req.nama);
   var gagal = !user || !bool_(user.Aktif) || !user.Password_Hash ||
@@ -173,7 +194,12 @@ function login_(req) {
   }
   tulisSel_('PENGGUNA', user._row, 'Tgl_Login_Terakhir', sekarang_());
   logAktivitas_(user,'Login','','','',req.perangkat);
-  return {token:buatToken_(user), profil:profil_(user)};
+  var out = {token:buatToken_(user), profil:profil_(user)};
+  // sekalian bawa data Beranda supaya sesudah login tidak menunggu panggilan kedua
+  if (!bool_(user.Wajib_Ganti_Password)) {
+    try { out.dashboard = dashboard_(user); } catch (e) {}
+  }
+  return out;
 }
 function setupAdmin_(req) {
   return kunci_(function() {
@@ -397,7 +423,7 @@ function isiTemplate_(isi, pelanggan, picNama) {
 function templateAmbil_(req, user) {
   var r = cariPelanggan_(req.id);
   if (!r || !bolehLihatPelanggan_(user,r)) throw new Error('Pelanggan tidak ditemukan');
-  var aktif = bacaTab_('TEMPLATE_WA').rows.filter(function(t){ return bool_(t.Aktif); });
+  var aktif = bacaTemplate_().filter(function(t){ return bool_(t.Aktif); });
   if (!aktif.length) throw new Error('Belum ada template WA yang aktif. Admin/Asad perlu mengaktifkan template dulu.');
   var pernah = {};
   bacaTab_('LOG_FOLLOWUP').rows.forEach(function(x){
@@ -459,7 +485,7 @@ function catatHasil_(req, user) {
   });
 }
 function templateList_(user) {
-  var rows = bacaTab_('TEMPLATE_WA').rows;
+  var rows = bacaTemplate_();
   if (user.Peran === 'pic') rows = rows.filter(function(t){ return bool_(t.Aktif); });
   return rows.map(function(t){ return {id:t.Template_ID, segmen:t.Segmen, judul:t.Judul, isi:t.Isi_Template,
     aktif:bool_(t.Aktif), statusPersetujuan:t.Status_Persetujuan, catatanVerifikasi:t.Catatan_Verifikasi}; });
@@ -485,6 +511,7 @@ function templateSimpan_(req, user) {
   }
   tulisSel_('TEMPLATE_WA', target._row, 'Dibuat_Oleh', user.Username_Tampil);
   tulisSel_('TEMPLATE_WA', target._row, 'Tgl_Diubah', hariIni_());
+  try { CacheService.getScriptCache().remove('template_wa_v1'); } catch (e) {}
   logAktivitas_(user,'Edit template',target.Template_ID,target.Judul,
     {sebelum:sebelum.join('; '), sesudah:sesudah.join('; ')},req.perangkat);
   return {};
@@ -585,7 +612,8 @@ function dashboard_(user) {
       return str_(x.PIC) === u.Username_Tampil && str_(x.Hasil) === 'Sudah Dihubungi - menunggu hasil'; }).length;
     return {pic:u.Username_Tampil, peran:u.Peran, target:angka_(u.Target_Harian), capaianHariIni:capaian};
   });
-  var jadwal = bacaTab_('JADWAL_SEWA').rows.filter(function(r){
+  var semuaJadwalRows = bacaTab_('JADWAL_SEWA').rows;
+  var jadwal = semuaJadwalRows.filter(function(r){
     var t = fmtTgl_(r.Tgl_Rencana_Cor);
     return t >= hari && t <= tambahHari_(hari, 7) && str_(r.Status_Jadwal) !== 'Batal' &&
       (user.Peran !== 'pic' || str_(r.PIC_Sales) === user.Username_Tampil);
@@ -595,7 +623,7 @@ function dashboard_(user) {
     perluDilengkapi:perluDilengkapi.slice(0,50).map(pelangganPublik_), jumlahPerluDilengkapi:perluDilengkapi.length,
     target:target, jadwalTerdekat:jadwal.map(function(r){ return jadwalPublik_(r,user); })};
   if (user.Peran !== 'pic') {
-    var semuaJadwal = bacaTab_('JADWAL_SEWA').rows.filter(function(r){ return str_(r.Status_Jadwal) !== 'Batal'; });
+    var semuaJadwal = semuaJadwalRows.filter(function(r){ return str_(r.Status_Jadwal) !== 'Batal'; });
     out.nilaiJadwal = semuaJadwal.reduce(function(s,r){ return s + angka_(r.Harga); }, 0);
     out.belumLunas = semuaJadwal.filter(function(r){ return str_(r.Status_Bayar) !== 'Lunas'; })
       .reduce(function(s,r){ return s + Math.max(0, angka_(r.Harga) - angka_(r.DP)); }, 0);
