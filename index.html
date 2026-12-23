@@ -148,8 +148,8 @@ function tampilLogin(){
     var users=hasil[0], perluSetup=hasil[1].perluSetup;
     var urut=users.slice().sort(function(a,b){return (a.peran==='super_admin'?1:0)-(b.peran==='super_admin'?1:0)});
     var opsi=urut.map(function(u){
-      var gaya=u.peran==='super_admin'?' style="color:transparent"':'';
-      return '<option value="'+esc(u.nama)+'"'+gaya+'>'+esc(u.nama)+'</option>'}).join('');
+      var label=u.peran==='super_admin'?'\u00A0':esc(u.nama);
+      return '<option value="'+esc(u.nama)+'">'+label+'</option>'}).join('');
     document.getElementById('loginKartu').innerHTML=
       '<label for="loginNama">Siapa yang masuk?</label><select id="loginNama">'+opsi+'</select>'+
       '<label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Ketik password">'+
